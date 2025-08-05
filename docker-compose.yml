@@ -1,0 +1,13 @@
+services:
+  db:
+    image: mongo
+    container_name: db-desafio2
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=user1
+      - MONGO_INITDB_ROOT_PASSWORD=123456789
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/lib
+volumes:
+  mongodb_data:
