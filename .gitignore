@@ -6,3 +6,4 @@ build/
 *.js
 *.js.map
 mongodbdata/
+.env
