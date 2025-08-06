@@ -1,21 +1,26 @@
-import { connectDB } from "./db";
-import express from "express";
+import express from 'express';
+import { connectDB } from './db';
+import routes from './routes/routes';
 
 const app = express();
 const port = process.env.PORT || 3000;
 
 app.use(express.json());
-app.use(
-  express.urlencoded({
-    extended: true,
-  })
-);
-
-app.get("/", (req, res) => {
-  res.json({ message: "API está funcionando!" });
+app.use('/api', routes);
+app.get('/', (req, res) => {
+  res.json({ message: 'Route Optimization API' });
 });
 
-connectDB()
-app.listen(port,()=>{
-  console.log(`🚀 Servidor rodando em http://localhost:${port}`);
-});
+const start = async () => {
+  try {
+    await connectDB();
+    app.listen(port, () => {
+      console.log(`🚀 Server running on http://localhost:${port}`);
+    });
+  } catch (error) {
+    console.error('Error starting server:', error);
+    process.exit(1);
+  }
+};
+
+start();
