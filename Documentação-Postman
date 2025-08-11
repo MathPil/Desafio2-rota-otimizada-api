@@ -1,0 +1,154 @@
+{
+	"info": {
+		"_postman_id": "c2e39adb-8108-40d3-b983-3a787ecc56c4",
+		"name": "New Collection",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "47137548"
+	},
+	"item": [
+		{
+			"name": "Criar um conjunto de pontos",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "[\r\n    { \"id\": 1, \"x\": 10, \"y\": 20 },\r\n    { \"id\": 2, \"x\": 15, \"y\": 5 },\r\n    { \"id\": 3, \"x\": 30, \"y\": 30 },\r\n    { \"id\": 4, \"x\": 5, \"y\": 10 }\r\n]",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3000/api/points",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"api",
+						"points"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Consultar conjunto",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3000/api/points/689a59b7b965c075db8c315c",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"api",
+						"points",
+						"689a59b7b965c075db8c315c"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Calcular a rota otimizada",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3000/api/route/689a59b7b965c075db8c315c",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"api",
+						"route",
+						"689a59b7b965c075db8c315c"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Consultar o histórico de rotas",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3000/api/routes/history/",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"api",
+						"routes",
+						"history",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Atualizar um conjunto de pontos",
+			"request": {
+				"method": "PATCH",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "[\r\n    { \"id\": 2, \"x\": 18, \"y\": 8 },\r\n    { \"id\": 5, \"x\": 40, \"y\": 10 }\r\n]",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3000/api/points/689a59b7b965c075db8c315c",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"api",
+						"points",
+						"689a59b7b965c075db8c315c"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Deletar uma rota salva",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3000/api/route/689a59d3b965c075db8c316c",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"api",
+						"route",
+						"689a59d3b965c075db8c316c"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
